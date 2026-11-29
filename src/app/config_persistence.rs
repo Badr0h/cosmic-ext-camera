@@ -390,6 +390,28 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn filter_and_timer_setting_persist_across_reload() {
+        // Regression test for #812: selected_filter and photo_timer_setting
+        // used to live only on AppModel, never reaching this worker at all.
+        let fixture = Fixture::new();
+        let mut persistence = ConfigPersistence::default();
+        persistence.prepare(&Config::default());
+        let config = Config {
+            selected_filter: crate::app::FilterType::Mono,
+            photo_timer_setting: crate::app::PhotoTimerSetting::Sec5,
+            ..Default::default()
+        };
+        persistence.save(&fixture.store, &config);
+        persistence.finish().await.unwrap();
+        let reloaded = Config::get_entry(&fixture.store).unwrap();
+        assert_eq!(reloaded.selected_filter, crate::app::FilterType::Mono);
+        assert_eq!(
+            reloaded.photo_timer_setting,
+            crate::app::PhotoTimerSetting::Sec5
+        );
+    }
+
+    #[tokio::test]
     async fn external_edit_after_coalesced_return_to_default_is_applied() {
         let fixture = Fixture::new();
         let writer = Writer::start(fixture.store.clone()).unwrap();
