@@ -141,6 +141,8 @@ impl AppModel {
         filter: FilterType,
     ) -> Task<cosmic::Action<Message>> {
         self.selected_filter = filter;
+        self.config.selected_filter = filter;
+        self.persist_config_async();
         // Update the shared atomic so the recording pusher picks up the change
         self.recording_filter_code.store(
             filter.gpu_filter_code(),
@@ -519,10 +521,11 @@ impl AppModel {
         self.persist_config_async();
 
         // Reset UI state that shadows config values
-        // The photo timer is session state too. Cancel any running countdown so
-        // its already-queued tick cannot trigger a capture after resetting.
+        // The photo timer is persisted, but its countdown is runtime-only.
+        // Cancel any running countdown so its already-queued tick cannot
+        // trigger a capture after resetting.
         let _ = self.handle_abort_photo_timer();
-        self.photo_timer_setting = Default::default();
+        self.photo_timer_setting = self.config.photo_timer_setting;
         // Flash is session state rather than a Config field. Turn off the LEDs
         // before clearing its UI state, retaining hardware discovery/permissions.
         self.turn_off_flash_hardware();
@@ -530,12 +533,13 @@ impl AppModel {
         self.flash.active = false;
         self.flash.error_popup = None;
         self.toggle_feedback = None;
-        // The photo timer is session state too. Cancel any running countdown so
-        // its already-queued tick cannot trigger a capture after resetting.
+        // The photo timer is persisted, but its countdown is runtime-only.
+        // Cancel any running countdown so its already-queued tick cannot
+        // trigger a capture after resetting.
         let _ = self.handle_abort_photo_timer();
-        self.photo_timer_setting = Default::default();
+        self.photo_timer_setting = self.config.photo_timer_setting;
         self.current_video_encoder_index = 0;
-        self.selected_filter = FilterType::default();
+        self.selected_filter = self.config.selected_filter;
         self.recording_filter_code.store(
             self.selected_filter.gpu_filter_code(),
             std::sync::atomic::Ordering::Relaxed,

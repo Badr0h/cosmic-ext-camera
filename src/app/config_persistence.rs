@@ -39,6 +39,8 @@ macro_rules! preference_fields {
             haptic_feedback,
             photo_aspect_ratio,
             preview_fit_to_view,
+            selected_filter,
+            photo_timer_setting,
             key_bindings
         );
     };

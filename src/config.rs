@@ -490,6 +490,12 @@ pub struct Config {
     pub photo_aspect_ratio: crate::app::PhotoAspectRatio,
     /// Show entire frame (Contain) instead of filling the window (Cover)
     pub preview_fit_to_view: bool,
+    /// Last selected preview/capture filter
+    #[serde(default)]
+    pub selected_filter: crate::app::FilterType,
+    /// Self-timer duration for photo capture
+    #[serde(default)]
+    pub photo_timer_setting: crate::app::PhotoTimerSetting,
     /// User-rebound keyboard shortcuts. Only contains user overrides;
     /// the full default set is computed at runtime.
     /// An empty SerializedKeyBind means the action is intentionally unbound.
@@ -532,6 +538,8 @@ impl Default for Config {
             haptic_feedback: true,  // Enable haptic feedback by default
             photo_aspect_ratio: crate::app::PhotoAspectRatio::default(),
             preview_fit_to_view: false,
+            selected_filter: crate::app::FilterType::default(),
+            photo_timer_setting: crate::app::PhotoTimerSetting::default(),
             key_bindings: std::collections::HashMap::new(),
         }
     }
