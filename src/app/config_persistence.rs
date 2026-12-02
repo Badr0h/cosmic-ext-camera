@@ -41,6 +41,7 @@ macro_rules! preference_fields {
             preview_fit_to_view,
             selected_filter,
             photo_timer_setting,
+            remember_filter_and_timer,
             key_bindings
         );
     };

@@ -223,6 +223,9 @@ impl AppModel {
             Message::ToggleMirrorPreview => self.handle_toggle_mirror_preview(),
             Message::ToggleMirrorCaptures => self.handle_toggle_mirror_captures(),
             Message::ToggleHapticFeedback => self.handle_toggle_haptic_feedback(),
+            Message::ToggleRememberFilterAndTimer => {
+                self.handle_toggle_remember_filter_and_timer()
+            }
             Message::ToggleVirtualCameraEnabled => self.handle_toggle_virtual_camera_enabled(),
 
             // ===== Format Selection =====

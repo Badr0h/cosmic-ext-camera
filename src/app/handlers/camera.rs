@@ -830,6 +830,26 @@ impl AppModel {
         Task::none()
     }
 
+    pub(crate) fn handle_toggle_remember_filter_and_timer(
+        &mut self,
+    ) -> Task<cosmic::Action<Message>> {
+        self.config.remember_filter_and_timer = !self.config.remember_filter_and_timer;
+        if self.config.remember_filter_and_timer {
+            // Start remembering from whatever is currently selected, rather
+            // than silently adopting a stale value from the last time this
+            // was on.
+            self.config.selected_filter = self.selected_filter;
+            self.config.photo_timer_setting = self.photo_timer_setting;
+        }
+        info!(
+            remember_filter_and_timer = self.config.remember_filter_and_timer,
+            "Remember filter/timer toggled"
+        );
+
+        self.persist_config_async();
+        Task::none()
+    }
+
     pub(crate) fn handle_toggle_virtual_camera_enabled(&mut self) -> Task<cosmic::Action<Message>> {
         self.config.virtual_camera_enabled = !self.config.virtual_camera_enabled;
         info!(
