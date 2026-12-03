@@ -199,11 +199,6 @@ settings-mirror-captures-description = Apply the same horizontal flip to saved p
 settings-haptic-feedback = Haptic feedback
 # Description under the haptic feedback toggle.
 settings-haptic-feedback-description = Vibrate on capture, mode switch, and camera switch
-# Toggle that keeps the selected filter and self-timer across restarts,
-# instead of resetting them to defaults on every launch.
-settings-remember-filter-timer = Remember filter and timer
-# Description under the remember filter/timer toggle.
-settings-remember-filter-timer-description = Keep the selected filter and self-timer the next time you open Camera, instead of resetting them
 # Standalone button that restores every setting to its default, and the label
 # of the matching shortcut. Reused in both places.
 settings-reset-all = Reset all settings

@@ -1504,8 +1504,10 @@ mod tests {
             FilterType::default()
         );
 
-        // Once enabled, further changes do reach Config and persist.
-        drop(app.update(Message::ToggleRememberFilterAndTimer));
+        // remember_filter_and_timer is config-file only (no UI toggle), so
+        // simulate the user having set it by hand and relaunched: the app
+        // would load it straight into self.config at startup.
+        app.config.remember_filter_and_timer = true;
         drop(app.update(Message::SelectFilter(FilterType::Sepia)));
         drop(app.update(Message::CyclePhotoTimer));
         app.config_persistence.flush();

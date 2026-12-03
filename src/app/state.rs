@@ -1570,9 +1570,6 @@ pub enum Message {
     ToggleMirrorCaptures,
     /// Toggle haptic feedback
     ToggleHapticFeedback,
-    /// Toggle whether the selected filter and self-timer persist across
-    /// restarts instead of resetting to defaults every launch.
-    ToggleRememberFilterAndTimer,
 
     // ===== Motor/PTZ Controls =====
     /// Toggle motor controls picker visibility

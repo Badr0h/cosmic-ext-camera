@@ -337,19 +337,7 @@ impl AppModel {
             );
         }
 
-        let remember_filter_timer_section = widget::settings::section().add(
-            widget::settings::item::builder(fl!("settings-remember-filter-timer"))
-                .description(fl!("settings-remember-filter-timer-description"))
-                .toggler(self.config.remember_filter_and_timer, |_| {
-                    Message::ToggleRememberFilterAndTimer
-                }),
-        );
-
-        let mut sections = vec![
-            camera_section.into(),
-            mirror_section.into(),
-            remember_filter_timer_section.into(),
-        ];
+        let mut sections = vec![camera_section.into(), mirror_section.into()];
 
         // Haptic feedback (only where the device has haptics)
         if crate::backends::haptic::is_available() {
